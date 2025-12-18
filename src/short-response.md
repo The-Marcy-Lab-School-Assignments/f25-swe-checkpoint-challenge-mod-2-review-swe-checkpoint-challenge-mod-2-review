@@ -15,12 +15,12 @@ For example, a `Notification` and an `EmailNotification` have an inheritance rel
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. Composition - A house has a room 
+2. Inheritance - A bicycle is a vehicle
+3. Composition - A school has teacher
+4. Inheritance - A penguin is a type of bird
+5. Composition - An order has a list of items
+6. Inheritance - A checking account is a type of bank account
 
 ---
 
@@ -34,9 +34,9 @@ b) In the `Library` class from Problem 2, the `books` and `checkedOut` arrays ar
 
 ### Response 2
 
-a) Your response...
+a) The purpose of making a **property** **private** is if you don't want that property to be accessed and mutated outside of the **object** the property was made in. For example, If you had a `Students` **class** that contained student grades as a property, you'd want to make that private and make a method such as `changeGrade(number)` to change the grades yourself instead of making it accessible for users that'd want to change their grade.  
 
-b) Your response...
+b) Having both `books` and `checkedOut` as private makes sense because we wouldn't want just anyone to be able to add their own books or remove books from the books array. You also wouldn't want anyone to be able to make it to where any book is labeled "checkedOut" without anyone paying for it.
 
 ---
 
@@ -58,8 +58,8 @@ class BankAccount {
   }
 
   withdraw(amount) {
-    this.balance -= amount;
-    this.transactions.push({ type: 'withdrawal', amount });
+    this.#balance -= this.#balance < amount ? this.#balance : this.#balance -= amount;
+    this.#transactions.push({ type: 'withdrawal', amount });
   }
 }
 
@@ -80,12 +80,39 @@ c) Explain why the `withdraw` method in the original code has a logic flaw, and 
 
 ### Response 3
 
-a) Your response...
+a) Both balance and transacations properties should be made private because we don't want anyone giving themselves infinite wealth by changing the balance class or removing their transacations history.
 
 b) Your rewritten class...
 
 ```js
 // Write your fixed BankAccount class here
+class BankAccount {
+    #balance
+    #transactions = []
+  constructor(ownerName, initialBalance) {
+    this.ownerName = ownerName;
+    this.#balance = initialBalance;
+    this.#transactions = [];
+  }
+  
+  get Balance() {
+      return this.#balance
+  }
+  
+  get Transactions() {
+      return this.#transactions
+  }
+
+  deposit(amount) {
+    this.#balance += amount;
+    this.#transactions.push({ type: 'deposit', amount });
+  }
+
+  withdraw(amount) {
+    this.#balance -= amount;
+    this.#transactions.push({ type: 'withdrawal', amount });
+  }
+}
 ```
 
-c) Your response...
+c) The logic flaw with the withdraw code is that there was no accounting for if the person withdrawed more money then they had.
